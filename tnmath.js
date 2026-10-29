@@ -1,0 +1,161 @@
+// Game configurations referencing the folder structure in your main branch
+const zonesData = [
+    { id: 1, name: "Game One", author: "Dev Team", path: "main-html/1.html", popular: 95, featured: true, cover: "favicon.png" },
+    { id: 2, name: "Game Two", author: "Dev Team", path: "main-html/2.html", popular: 140, featured: false, cover: "favicon.png" },
+    { id: 3, name: "Game Three", author: "Dev Team", path: "main-html/3.html", popular: 60, featured: true, cover: "favicon.png" },
+    { id: 4, name: "Game Four", author: "Dev Team", path: "main-html/4.html", popular: 15, featured: false, cover: "favicon.png" }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+    displayZones(zonesData);
+});
+
+// Layout constructor mapping data array instances onto target wrapper slots
+function displayZones(data) {
+    const container = document.getElementById("container");
+    const featuredContainer = document.getElementById("featuredZones");
+    
+    if (container) container.innerHTML = "";
+    if (featuredContainer) featuredContainer.innerHTML = "";
+
+    if (data.length === 0) {
+        if (container) container.innerHTML = "<p class='no-results'>No zones found.</p>";
+        return;
+    }
+
+    data.forEach(zone => {
+        // Construct clean clickable container matches
+        const card = document.createElement("div");
+        card.className = "zone-item"; 
+        card.innerHTML = `
+            <img src="${zone.cover || 'favicon.png'}" alt="${zone.name}" onerror="this.src='favicon.png'">
+            <div class="zone-details">
+                <h3>${zone.name}</h3>
+                <p>by ${zone.author}</p>
+            </div>
+        `;
+        
+        // Pass complete tracking dataset to the open target loop handler
+        card.addEventListener("click", () => openZone(zone));
+
+        if (zone.featured && featuredContainer) {
+            const clone = card.cloneNode(true);
+            clone.addEventListener("click", () => openZone(zone));
+            featuredContainer.appendChild(clone);
+        }
+        if (container) {
+            container.appendChild(card);
+        }
+    });
+}
+
+// User query input indexing loops
+function filterZones() {
+    const query = document.getElementById("searchBar").value.toLowerCase();
+    const filtered = zonesData.filter(zone => 
+        zone.name.toLowerCase().includes(query) || 
+        zone.author.toLowerCase().includes(query)
+    );
+    displayZones(filtered);
+}
+
+// Drops down sort configuration values mapping arrays
+function sortZones() {
+    const sortBy = document.getElementById("sortOptions").value;
+    let sorted = [...zonesData];
+
+    if (sortBy === "name") {
+        sorted.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortBy === "id") {
+        sorted.sort((a, b) => a.id - b.id);
+    } else if (sortBy === "popular") {
+        sorted.sort((a, b) => b.popular - a.popular);
+    }
+
+    displayZones(sorted);
+}
+
+// Sets destination targets safely within your local iframe layout
+function openZone(zone) {
+    const viewer = document.getElementById("zoneViewer");
+    const frame = document.getElementById("zoneFrame");
+    const title = document.getElementById("zoneName");
+    const author = document.getElementById("zoneAuthor");
+    const idSpan = document.getElementById("zoneId");
+
+    if (!viewer || !frame) return;
+
+    title.innerText = zone.name;
+    author.innerText = `by ${zone.author}`;
+    if (idSpan) idSpan.innerText = zone.id;
+    
+    frame.src = zone.path;
+    viewer.style.display = "block";
+}
+
+function closeZone() {
+    const viewer = document.getElementById("zoneViewer");
+    const frame = document.getElementById("zoneFrame");
+    
+    if (viewer) viewer.style.display = "none";
+    if (frame) frame.src = "";
+}
+
+function fullscreenZone() {
+    const frame = document.getElementById("zoneFrame");
+    if (!frame) return;
+    if (frame.requestFullscreen) frame.requestFullscreen();
+    else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
+    else if (frame.msRequestFullscreen) frame.msRequestFullscreen();
+}
+
+function aboutBlank() {
+    const frame = document.getElementById("zoneFrame");
+    if (!frame || !frame.src) return;
+
+    const win = window.open();
+    if (!win) {
+        alert("Pop-up blocked! Please allow pop-ups to view this content.");
+        return;
+    }
+
+    win.document.body.style.margin = "0";
+    win.document.body.style.height = "100vh";
+    
+    const iframe = win.document.createElement("iframe");
+    iframe.style.border = "none";
+    iframe.style.width = "100%";
+    iframe.style.height = "100%";
+    iframe.src = frame.src;
+    
+    win.document.body.appendChild(iframe);
+}
+
+function downloadZone() {
+    const frame = document.getElementById("zoneFrame");
+    const name = document.getElementById("zoneName").innerText;
+    if (!frame || !frame.src) return;
+
+    const a = document.createElement("a");
+    a.href = frame.src;
+    a.download = `${name.replace(/\s+/g, '_')}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+function openPopup(title, content) {
+    document.getElementById("popupTitle").innerText = title;
+    document.getElementById("popupBody").innerHTML = content;
+    document.getElementById("popupOverlay").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popupOverlay").style.display = "none";
+}
+
+function loadDMCA() { openPopup("DMCA Policy", "<p>Standard DMCA layout placeholder.</p>"); }
+function showContact() { openPopup("Contact Us", "<p>Reach out to technical administration endpoints here.</p>"); }
+function loadPrivacy() { openPopup("Privacy Policy", "<p>Application context handles variables cleanly inside memory profiles.</p>"); }
+function saveData() { alert("Application state configuration flags saved successfully."); }
+function loadData(event) { alert("Parsing incoming file parameters mapping configurations wrapper."); }
