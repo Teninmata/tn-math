@@ -3,7 +3,8 @@ const zonesData = [
     { id: 1, name: "Zone 1", author: "Author 1", path: "html-main/1.html", popular: 45, featured: true, cover: "favicon.png" },
     { id: 2, name: "Zone 2", author: "Author 2", path: "html-main/2.html", popular: 120, featured: false, cover: "favicon.png" },
     { id: 3, name: "Zone 3", author: "Author 3", path: "html-main/3.html", popular: 85, featured: true, cover: "favicon.png" },
-    { id: 4, name: "Zone 4", author: "Author 4", path: "html-main/4.html", popular: 10, featured: false, cover: "favicon.png" }
+    { id: 4, name: "Geometry Dash WASM", author: "linkawaken1979", path: "https://jsdelivr.net", popular: 500, featured: true, cover: "favicon.png" },
+    { id: 5, name: "Minecraft 1.8", author: "lax1dude", path "html-main/5.html", popular: 125, featured: true, cover: "favicon.png }
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
