@@ -1,9 +1,9 @@
-// Game configurations referencing the folder structure in your main branch
+// Game configurations mapped to your corrected html-main directory folder
 const zonesData = [
-    { id: 1, name: "Game One", author: "Dev Team", path: "main-html/1.html", popular: 95, featured: true, cover: "favicon.png" },
-    { id: 2, name: "Game Two", author: "Dev Team", path: "main-html/2.html", popular: 140, featured: false, cover: "favicon.png" },
-    { id: 3, name: "Game Three", author: "Dev Team", path: "main-html/3.html", popular: 60, featured: true, cover: "favicon.png" },
-    { id: 4, name: "Game Four", author: "Dev Team", path: "main-html/4.html", popular: 15, featured: false, cover: "favicon.png" }
+    { id: 1, name: "Zone 1", author: "Author 1", path: "html-main/1.html", popular: 45, featured: true, cover: "favicon.png" },
+    { id: 2, name: "Zone 2", author: "Author 2", path: "html-main/2.html", popular: 120, featured: false, cover: "favicon.png" },
+    { id: 3, name: "Zone 3", author: "Author 3", path: "html-main/3.html", popular: 85, featured: true, cover: "favicon.png" },
+    { id: 4, name: "Zone 4", author: "Author 4", path: "html-main/4.html", popular: 10, featured: false, cover: "favicon.png" }
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -101,6 +101,7 @@ function closeZone() {
     if (frame) frame.src = "";
 }
 
+// Fullscreen wrapper mapping native parameters
 function fullscreenZone() {
     const frame = document.getElementById("zoneFrame");
     if (!frame) return;
@@ -109,13 +110,14 @@ function fullscreenZone() {
     else if (frame.msRequestFullscreen) frame.msRequestFullscreen();
 }
 
+// Opens the current iframe endpoint securely inside a popunder blank instance
 function aboutBlank() {
     const frame = document.getElementById("zoneFrame");
     if (!frame || !frame.src) return;
 
     const win = window.open();
     if (!win) {
-        alert("Pop-up blocked! Please allow pop-ups to view this content.");
+        alert("Pop-up blocked! Please unlock pop-up restrictions to load blank environments.");
         return;
     }
 
@@ -131,6 +133,7 @@ function aboutBlank() {
     win.document.body.appendChild(iframe);
 }
 
+// Triggers direct local environment static files saving routines
 function downloadZone() {
     const frame = document.getElementById("zoneFrame");
     const name = document.getElementById("zoneName").innerText;
@@ -144,6 +147,7 @@ function downloadZone() {
     document.body.removeChild(a);
 }
 
+// UI Popup control modules
 function openPopup(title, content) {
     document.getElementById("popupTitle").innerText = title;
     document.getElementById("popupBody").innerHTML = content;
@@ -154,6 +158,7 @@ function closePopup() {
     document.getElementById("popupOverlay").style.display = "none";
 }
 
+// Link handlers for footer elements
 function loadDMCA() { openPopup("DMCA Policy", "<p>Standard DMCA layout placeholder.</p>"); }
 function showContact() { openPopup("Contact Us", "<p>Reach out to technical administration endpoints here.</p>"); }
 function loadPrivacy() { openPopup("Privacy Policy", "<p>Application context handles variables cleanly inside memory profiles.</p>"); }
