@@ -3,7 +3,8 @@ const zonesData = [
     { id: 1, name: "Zone 1", author: "Author 1", path: "main-html/1.html", popular: 45, featured: true },
     { id: 2, name: "Zone 2", author: "Author 2", path: "main-html/2.html", popular: 120, featured: false },
     { id: 3, name: "Zone 3", author: "Author 3", path: "main-html/3.html", popular: 85, featured: true },
-    { id: 4, name: "Zone 4", author: "Author 4", path: "main-html/4.html", popular: 10, featured: false }
+    { id: 4, name: "Zone 4", author: "Author 4", path: "main-html/4.html", popular: 10, featured: false },
+    { id: 4, name: "Zone 5", author: "Author 5", path: "main-html/5.html", popular: 125, featured: true }
 ];
 
 // Initialize application when the DOM is fully loaded
