@@ -134,18 +134,37 @@ function aboutBlank() {
     win.document.body.appendChild(iframe);
 }
 
-// Triggers direct local environment static files saving routines
-function downloadZone() {
+// Triggers direct local environment static files saving routines as a strict HTML file
+async function downloadZone() {
     const frame = document.getElementById("zoneFrame");
     const name = document.getElementById("zoneName").innerText;
     if (!frame || !frame.src) return;
 
-    const a = document.createElement("a");
-    a.href = frame.src;
-    a.download = `${name.replace(/\s+/g, '_')}.html`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    try {
+        // Fetch the raw content from the iframe's source
+        const response = await fetch(frame.src);
+        const htmlContent = await response.text();
+
+        // Force the file type to text/html using a Blob
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const blobUrl = URL.createObjectURL(blob);
+
+        // Clean the filename and trigger the download
+        const cleanName = name.trim().replace(/[^a-z0-9]/gi, '_').toLowerCase();
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = `${cleanName || 'zone'}.html`;
+        
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        // Clean up the temporary URL from memory
+        URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+        console.error("Failed to download HTML file:", error);
+        alert("Could not download the file. Make sure you are running this on a local server (like Live Server) and not opening the file directly via file://.");
+    }
 }
 
 // UI Popup control modules
