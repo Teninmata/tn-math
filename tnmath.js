@@ -4,7 +4,7 @@ const zonesData = [
     { id: 2, name: "Duck RNG V1.1", author: "Teninmata", path: "html-main/2.html", popular: 120, featured: false, cover: "favicon.png" },
     { id: 3, name: "Duck RNG Halloween", author: "Teninmata", path: "html-main/3.html", popular: 85, featured: false, cover: "favicon.png" },
     { id: 4, name: "Geometry Dash WASM", author: "Bog", path: "html-main/4.html", popular: 500, featured: true, cover: "favicon.png" },
-    { id: 5, name: "Minecraft 1.8 WASM", author: "lax1dude", path: "html-main/5.html", popular: 125, featured: true, cover: "favicon.png" },
+    { id: 5, name: "Minecraft 1.8 WASM", author: "PixelClient", path: "html-main/5.html", popular: 125, featured: true, cover: "favicon.png" },
     { id: 6, name: "Bacon May Die", author: "SnoutUp Games", path: "html-main/6.html", popular: 90, featured: true, cover: "favicon.png" }
 ];
 
