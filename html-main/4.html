@@ -39,7 +39,6 @@
         const ghRepo = "geometry-dash-wasm@main";
         const repoBase = `https://${cdnHost}/gh/${ghUser}/${ghRepo}/`;
 
-        // Preconnect to jsDelivr immediately to shave off DNS/SSL handshake time
         const preconnect = document.createElement("link");
         preconnect.rel = "preconnect";
         preconnect.href = `https://${cdnHost}`;
@@ -57,8 +56,19 @@
                     width: 100vw !important; height: 100vh !important;
                     display: block !important;
                 }
-                img[src="ref/logo.png"], #console {
+                /* Hides the logo, console panel, FPS counter, performance text, and toolbar buttons */
+                img[src="ref/logo.png"],
+                #console,
+                #fps,
+                #fpsval,
+                #perfval,
+                #fsBtn,
+                #saveBtn,
+                #loginBtn,
+                #clearBtn {
                     display: none !important;
+                    visibility: hidden !important;
+                    pointer-events: none !important;
                 }
             </style>
             <script>
