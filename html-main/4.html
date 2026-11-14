@@ -15,10 +15,10 @@
             height: 100vh;
             overflow: hidden;
             background-color: #0b0e14;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
             color: #ffffff;
         }
-        #gdLoadingOverlay {
+        #gdInitialLoader {
             position: fixed;
             inset: 0;
             display: flex;
@@ -43,7 +43,7 @@
     </style>
 </head>
 <body>
-    <div id="gdLoadingOverlay">
+    <div id="gdInitialLoader">
         <div class="gd-spinner"></div>
         <div style="font-size:1.2rem;font-weight:600;">Loading Geometry Dash WASM...</div>
         <div style="font-size:0.85rem;color:#8b9bb4;margin-top:6px;">Fetching launcher and game engine</div>
@@ -55,7 +55,35 @@
         const ghRepo = "geometry-dash-wasm@main";
         const repoBase = `https://${cdnHost}/gh/${ghUser}/${ghRepo}/`;
 
+        // Injected into the game document before any game scripts execute
         const injectedEnhancements = `
+            <script>
+                // 1. Prevent SecurityError crash when window.caches is accessed in a sandboxed iframe
+                (function() {
+                    try {
+                        void window.caches;
+                    } catch (err) {
+                        const dummyCache = {
+                            match: () => Promise.resolve(undefined),
+                            put: () => Promise.resolve(),
+                            add: () => Promise.resolve(),
+                            addAll: () => Promise.resolve(),
+                            delete: () => Promise.resolve(false),
+                            keys: () => Promise.resolve([])
+                        };
+                        Object.defineProperty(window, "caches", {
+                            value: {
+                                open: () => Promise.resolve(dummyCache),
+                                match: () => Promise.resolve(undefined),
+                                has: () => Promise.resolve(false),
+                                delete: () => Promise.resolve(false),
+                                keys: () => Promise.resolve([])
+                            },
+                            configurable: true
+                        });
+                    }
+                })();
+            <\/script>
             <style>
                 html, body {
                     margin: 0 !important;
@@ -75,6 +103,9 @@
                     display: block !important;
                     z-index: 10 !important;
                 }
+                #gdPersistentLoader, #gdPersistentLoader * {
+                    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important;
+                }
                 #gdPersistentLoader {
                     position: fixed;
                     inset: 0;
@@ -84,7 +115,6 @@
                     justify-content: center;
                     background: radial-gradient(circle at center, #162238 0%, #0b0e14 100%);
                     color: #ffffff;
-                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
                     z-index: 999999;
                     transition: opacity 0.5s ease;
                 }
@@ -103,6 +133,7 @@
             </style>
             <script>
                 (function() {
+                    // 2. Persistent loading screen inside the game file
                     const loader = document.createElement("div");
                     loader.id = "gdPersistentLoader";
                     loader.innerHTML = \`
@@ -114,10 +145,10 @@
 
                     let playClicked = false;
 
-                    const autoPlayInterval = setInterval(() => {
+                    // 3. Auto-click PLAY button and hide launcher panel/logo once canvas renders
+                    const gameWatchInterval = setInterval(() => {
                         const canvas = document.querySelector("canvas");
 
-                        // Click the built-in PLAY button automatically if present
                         if (!playClicked) {
                             const buttons = Array.from(document.querySelectorAll("button, input[type='button'], a"));
                             const playBtn = buttons.find(el => {
@@ -130,11 +161,10 @@
                             }
                         }
 
-                        // Wait until the game canvas is rendered and remove launcher overlays safely
                         if (canvas && canvas.width > 300 && canvas.height > 150) {
-                            clearInterval(autoPlayInterval);
+                            clearInterval(gameWatchInterval);
 
-                            // Hide sibling elements that do NOT contain the canvas
+                            // Hide launcher panel & logo while keeping the canvas container intact
                             Array.from(document.body.children).forEach(el => {
                                 if (el !== canvas && !el.contains(canvas) && el.tagName !== "SCRIPT" && el.tagName !== "STYLE") {
                                     el.style.display = "none";
@@ -143,12 +173,12 @@
 
                             setTimeout(() => {
                                 loader.style.opacity = "0";
-                                setTimeout(() => loader.remove(), 600);
-                            }, 1200);
+                                setTimeout(() => loader.remove(), 500);
+                            }, 1000);
                         }
                     }, 300);
 
-                    // Enter true monitor fullscreen on first user click or keypress
+                    // 4. Permanent fullscreen on user interaction
                     function enterFullscreen() {
                         const el = document.documentElement;
                         if (!document.fullscreenElement) {
@@ -180,7 +210,7 @@
             })
             .catch(err => {
                 document.querySelector(".gd-spinner").style.display = "none";
-                document.querySelector("#gdLoadingOverlay div:nth-child(2)").innerText = "Failed to Load Game";
+                document.querySelector("#gdInitialLoader div:nth-child(2)").innerText = "Failed to Load Game";
                 console.error(err);
             });
     </script>
