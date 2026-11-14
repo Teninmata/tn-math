@@ -1,9 +1,9 @@
 // Game configurations mapped to your corrected html-main directory folder
 const zonesData = [
-    { id: 1, name: "Zone 1", author: "Author 1", path: "html-main/1.html", popular: 45, featured: true, cover: "favicon.png" },
-    { id: 2, name: "Zone 2", author: "Author 2", path: "html-main/2.html", popular: 120, featured: false, cover: "favicon.png" },
-    { id: 3, name: "Zone 3", author: "Author 3", path: "html-main/3.html", popular: 85, featured: true, cover: "favicon.png" },
-    { id: 4, name: "Geometry Dash WASM", author: "linkawaken1979", path: "html-main/4.html", popular: 500, featured: true, cover: "favicon.png" },
+    { id: 1, name: "Basket Random", author: "RHM Interactive", path: "html-main/1.html", popular: 45, featured: true, cover: "favicon.png" },
+    { id: 2, name: "Duck RNG V1.1", author: "Teninmata", path: "html-main/2.html", popular: 120, featured: false, cover: "favicon.png" },
+    { id: 3, name: "Duck RNG Halloween", author: "Teninmata", path: "html-main/3.html", popular: 85, featured: true, cover: "favicon.png" },
+    { id: 4, name: "Geometry Dash WASM", author: "Bog", path: "html-main/4.html", popular: 500, featured: true, cover: "favicon.png" },
     { id: 5, name: "Minecraft 1.8 WASM", author: "lax1dude", path: "html-main/5.html", popular: 125, featured: true, cover: "favicon.png" }
 ];
 
