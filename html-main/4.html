@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geometry Dash WASM</title>
-    <base href="https://jsdelivr.net">
     <style>
         html, body {
             margin: 0;
@@ -18,16 +17,20 @@
 </head>
 <body>
     <script>
-        fetch("https://jsdelivr.netindex.html")
+        const cdnHost = "cdn.jsdelivr.net";
+        const ghUser = "linkawaken1979-alt";
+        const ghRepo = "geometry-dash-wasm@main";
+        const repoBase = `https://${cdnHost}/gh/${ghUser}/${ghRepo}/`;
+
+        fetch(repoBase + "index.html")
             .then(response => {
                 if (!response.ok) throw new Error("Network response was not ok");
                 return response.text();
             })
             .then(html => {
-                // Inject the <base> tag directly into the fetched HTML so relative assets resolve cleanly
                 const injectedHtml = html.replace(
                     "<head>",
-                    '<head><base href="https://jsdelivr.net">'
+                    `<head><base href="${repoBase}">`
                 );
                 document.open();
                 document.write(injectedHtml);
